@@ -1,10 +1,9 @@
 import {defineConfig} from '@sanity/pkg-utils'
 
 export default defineConfig({
-  legacyExports: true,
   dist: 'dist',
   tsconfig: 'tsconfig.json',
-  extract: {
+  tsdoc: {
     rules: {
       'ae-missing-release-tag': 'off',
     },

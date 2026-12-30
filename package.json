@@ -16,14 +16,10 @@
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "sideEffects": false,
   "files": [
@@ -40,44 +36,40 @@
     "typecheck": "tsc --noEmit",
     "prepare": "husky"
   },
-  "peerDependencies": {
+  "dependencies": {
     "@sanity/icons": "^3",
-    "@sanity/ui": "^3",
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19",
-    "sanity": "^5"
+    "@sanity/ui": "^3"
+  },
+  "peerDependencies": {
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "devDependencies": {
-    "@sanity/icons": "^3",
-    "@sanity/ui": "^3",
     "@commitlint/cli": "^20.4.3",
     "@commitlint/config-conventional": "^20.4.3",
-    "@sanity/pkg-utils": "^10.4.8",
-    "@sanity/plugin-kit": "^4.0.20",
+    "@sanity/pkg-utils": "^14.3.8",
+    "@sanity/plugin-kit": "^12.3.0",
     "@sanity/semantic-release-preset": "^6.0.0",
     "@types/react": "^19.1",
     "eslint": "^8.57.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.3.3",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "sanity": "^5.7.0",
-    "styled-components": "^6.1.18",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
     "tsup": "^8.4.0",
-    "typescript": "^5.8.0"
+    "typescript": "^6.0.3"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "browserslist": "extends @sanity/browserslist-config",
   "publishConfig": {
     "access": "public",
     "exports": {
-      ".": {
-        "import": "./dist/index.js",
-        "require": "./dist/index.cjs",
-        "default": "./dist/index.js"
-      },
+      ".": "./dist/index.js",
       "./package.json": "./package.json"
     }
   },
@@ -85,7 +77,10 @@
     "verifyPackage": {
       "module": false,
       "sanityV2Json": false,
-      "eslintImports": false
+      "eslintImports": false,
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
     }
   },
   "repository": {
