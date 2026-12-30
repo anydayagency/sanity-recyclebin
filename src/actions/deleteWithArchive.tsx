@@ -2,11 +2,11 @@ import {useCallback, useState, useMemo} from 'react'
 import {
   useClient,
   useCurrentUser,
-  useDocumentOperation,
   type DocumentActionComponent,
   type DocumentActionProps,
   type DocumentActionDescription,
 } from 'sanity'
+import {useDocumentOperation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useToast, Button, Dialog, Box, Card, Stack, Text, Flex} from '@sanity/ui'
 import {TrashIcon} from '@sanity/icons'
 import {API_VERSION, SCHEMA_TYPE, RETENTION_DAYS} from '../constants'
@@ -53,11 +53,6 @@ export function createDeleteWithArchiveAction(
 
       return true
     }, [type, documentToArchive])
-
-    // If this type shouldn't use recycle bin, return original action
-    if (!shouldUseRecycleBin) {
-      return originalAction
-    }
 
     const handleArchiveAndDelete = useCallback(async () => {
       if (!documentToArchive) return
@@ -134,6 +129,11 @@ export function createDeleteWithArchiveAction(
       date.setDate(date.getDate() + retentionDays)
       return date.toLocaleDateString()
     }, [retentionDays])
+
+    // If this type shouldn't use recycle bin, return original action
+    if (!shouldUseRecycleBin) {
+      return originalAction
+    }
 
     // Handle case where original action is null
     if (!originalAction) {

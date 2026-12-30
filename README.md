@@ -13,10 +13,10 @@ A Sanity plugin that provides soft-delete functionality with configurable retent
 ## Installation
 
 ```bash
-npm install @anyday/sanity-plugin-recycle-bin @sanity/icons @sanity/ui
+npm install @anyday/sanity-plugin-recycle-bin
 ```
 
-> **Note:** `@sanity/icons` and `@sanity/ui` are peer dependencies. If you're using pnpm, they must be declared as direct dependencies in your project since pnpm does not hoist transitive dependencies.
+> **Note:** Requires Sanity Studio v6.27 or later (v6 or v7), React 19.2.2 or later and Node.js 22.12 or later.
 
 ## Usage
 
